@@ -1,0 +1,30 @@
+[project]
+name = "weather-agent"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "langchain",
+    "langchain-openai",
+    "langchain-core",
+    "langgraph",
+    "pydantic-settings",
+    "fastapi",
+     "uvicorn", 
+    "python-dotenv",
+]
+
+[project.scripts]
+weather-agent = "weather_agent.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatchling.build.targets.wheel]
+packages = ["src/weather_agent"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-mock>=3.15.1",
+]
